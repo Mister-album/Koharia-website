@@ -5,7 +5,7 @@ description: Manage storage and network behavior for Koharia downloads.
 
 # Downloads
 
-Download settings manage the storage location, queue, and network behavior for offline content.
+Download settings manage offline saves, the queue, and network behavior for server content. Whether a download is allowed depends on the provider and account permissions.
 
 ## Storage location
 
@@ -22,6 +22,8 @@ For large libraries, download in batches on a stable Wi-Fi connection to reduce 
 ## If something goes wrong
 
 When a download fails, first check free storage, file permissions, network access, and whether the server is reachable.
-Then confirm in Komga's web interface that the same account can open the content.
+Then confirm in the relevant server web interface that the same account can open and download the content.
 
 For more diagnostic steps, see [Troubleshooting](/en/docs/guides/troubleshooting/).
+
+See [Offline and sync](/en/docs/guides/offline-and-sync) for the difference between cache, manual downloads, and pending reading changes.

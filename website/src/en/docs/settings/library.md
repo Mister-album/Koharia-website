@@ -1,11 +1,11 @@
 ---
 title: Library
-description: Adjust Koharia shelf display, Komga libraries, local libraries, and update behavior.
+description: Adjust Koharia shelf display, server libraries, local libraries, and update behavior.
 ---
 
 # Library
 
-Library settings control how Koharia displays and updates content from the current Komga or local-library connection.
+Library settings control how Koharia displays and updates content from the current server or local-library connection.
 
 ## Display
 
@@ -14,10 +14,10 @@ Fewer columns usually work better on smaller screens, while more columns make it
 
 ## Comics and books classification
 
-Koharia can classify the libraries of the current Komga server as comics or books.
-The classification determines the primary place you browse the content and the reader experience used for it.
+Komga, Kavita, and local libraries can classify content as comics or books; smanga and LANraragi expose entries according to their server media types and Archive structure.
+Classification affects the shelf entry, filters, and default reader.
 
-If the server adds libraries or your Komga permissions change, refresh the libraries before reviewing their classification.
+If the server adds libraries or account permissions change, refresh the libraries before reviewing their classification.
 
 ## Local libraries
 
@@ -29,8 +29,8 @@ Removing a folder clears only Koharia's index and does not delete the original f
 
 ## Updates and metadata
 
-Library settings also include options related to updates, filters, and metadata refreshes.
-Large Komga updates use network and server resources, while a local-library scan reads the authorized folders; schedule them according to library size, battery, and storage performance.
+Library settings also include options related to updates, filters, and metadata refreshes. Kavita may provide custom shelves, collections, reading lists, and Smart Filters; LANraragi provides Categories and smanga provides media-library selection.
+Server updates use network and server resources, while a local-library scan reads the authorized folders; schedule them according to library size, battery, and storage performance.
 
 ## Related pages
 
@@ -38,3 +38,4 @@ Large Komga updates use network and server resources, while a local-library scan
 - [Book reader](/en/docs/settings/book-reader)
 - [Add a local library](/en/docs/getting-started/add-local-library)
 - [FAQ](/en/docs/faq/general)
+- [Source capabilities](/en/docs/reference/source-capabilities)

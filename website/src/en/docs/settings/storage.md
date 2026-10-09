@@ -5,7 +5,7 @@ description: Understand Koharia storage locations, downloads, caches, and migrat
 
 # Storage guide
 
-Koharia uses the selected app storage location for automatic backups, offline Komga downloads, and compatibility directories.
+Koharia uses the selected app storage location for automatic backups, offline server downloads, and compatibility directories.
 Temporary caches and the application database remain in the app's private storage.
 
 Media folders linked in local-library setup use their own Android folder grants and are not moved into this app storage location.
@@ -34,7 +34,7 @@ Koharia maintains the following structure inside the selected folder:
 Koharia/
 ├─ autobackup/
 ├─ downloads/
-│  ├─ <Komga server name>/
+│  ├─ <server or source name>/
 │  │  └─ <series title>/
 │  │     └─ <chapter or book file/directory>
 │  └─ Komga (Shared)/
@@ -43,7 +43,7 @@ Koharia/
 
 - `autobackup` contains backups created automatically by the app.
 - `downloads` contains manga chapters, EPUB books, PDFs, and other offline content.
-- `local` is retained for local-source compatibility; ordinary Komga downloads are not stored there.
+- `local` is retained for local-source compatibility; server downloads are not stored there.
 
 This compatibility `local` directory is different from a local library added through **Use local folder**.
 A configured local library reads the original folders you authorize directly.
@@ -59,6 +59,8 @@ Server management offers two directory modes:
 - **Per server** is the default and gives each Komga server its own directory, keeping sources and server cleanup separate.
 - **Shared directory** stores downloads from multiple Komga servers under `Komga (Shared)`, which can avoid duplicate offline files when the servers expose the same or heavily overlapping libraries.
 
+Other sources use their own source directory and server capabilities; this Komga-specific option does not apply to them.
+
 Change the mode from Koharia's server management screen.
 Do not manually merge server directories in a file manager, because the download index may no longer match the correct Komga content.
 
@@ -68,7 +70,7 @@ Local-library folders are selected separately while creating a local-library con
 Linking an existing folder does not move or delete files; when Koharia creates a library, it creates the relevant `Comics`, `Books`, and `.koharia` folders in the selected location.
 
 If Android revokes access or the storage medium is removed, the local library cannot refresh or open its files.
-Grant access to the same folder again, and do not treat local-library folders as Komga download directories when migrating storage or rebuilding the download index.
+Grant access to the same folder again, and do not treat local-library folders as server download directories when migrating storage or rebuilding the download index.
 
 ## Downloads and temporary caches
 

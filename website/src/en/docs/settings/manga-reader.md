@@ -1,25 +1,32 @@
 ---
 title: Manga reader
-description: Adjust how image-based comics are read and navigated.
+description: Adjust image, archive, PDF, and DjVu reading modes and navigation.
 ---
 
 # Manga reader
 
-Manga reader settings adjust the reading experience for image-based comics, image folders, comic archives, PDF, and DjVu.
+The manga reader handles images, image folders, comic archives, PDF, and DjVu, including scanned image content supplied by supported servers.
 
-## Reading mode
+## Reading modes
 
-Choose a reading mode that suits the content and your preference.
-You can also combine it with page zoom and interface controls for a more comfortable display.
+Choose paged, continuous, dual-page, left-to-right, right-to-left, or top-to-bottom reading. Reader behavior can be kept per connection when different libraries need different defaults.
 
-## Navigation and actions
+## Navigation and display
 
-Adjust page navigation, tap actions, and double-tap animation behavior.
-Try options one at a time while reading familiar content, then keep the behavior that feels right for everyday reading.
+Adjust zoom, rotation, border cropping, brightness, color filters, chapter switching, and progress seeking. Long images are tiled according to device capability; enable moire reduction at reduced scale when screen-dot interference is visible.
 
-## Connection-scoped options
+Dual-page content can be saved as a merged page or as separate images. Original-pixel export does not force the shorter page to scale just to form a pair.
 
-Some reader behavior can be configured per connection.
-This helps retain a suitable reading experience when you connect multiple Komga servers or local libraries, or when their content types differ substantially.
+## Cache and downloads
 
-For EPUB, TXT, and experimental Mobipocket or Kindle text, use [Book reader settings](/en/docs/settings/book-reader).
+Server pages prioritize the visible page and prefetch nearby pages. Page cache reduces repeated requests, while manual download is the reliable choice for offline reading.
+
+Archive, chapter, and PDF download permissions differ by server; see [Offline and sync](/en/docs/guides/offline-and-sync) for the boundary between cache, download, and pending progress.
+
+On E-Ink devices, loading and buffering animations follow the display policy to reduce unnecessary refreshes.
+
+## Related pages
+
+- [Book reader](/en/docs/settings/book-reader)
+- [Source capabilities](/en/docs/reference/source-capabilities)
+- [Troubleshooting](/en/docs/guides/troubleshooting/)

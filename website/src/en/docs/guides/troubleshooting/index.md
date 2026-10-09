@@ -1,33 +1,37 @@
 ---
 title: Troubleshooting
-description: Resolve common Komga connection, local-library scan, and reading problems in Koharia.
+description: Resolve Koharia server connections, local-library scans, sync, and reading problems.
 ---
 
 # Troubleshooting
 
-## Cannot connect to the server
+## Cannot connect to a server
 
-Check the server address, port, and credentials.
+Check the address, port, reverse-proxy path, and credentials, and make sure the Android device can reach the server. Kavita needs an Auth Key, smanga requires OPDS, and LANraragi can leave the API key empty when authentication is disabled.
 
-Make sure that the Android device can reach the Komga server on the network.
+When public and LAN addresses are configured, confirm that both point to the same server and account. Do not keep an address that failed identity verification.
+
+## A shelf is empty or incomplete
+
+Confirm that the account can access the target library, then refresh manually. Offline mode can show only cached shelves or downloaded content; cached metadata does not mean that the content body is downloaded.
 
 ## Reading or download fails
 
-First verify that the same account can open the item in the Komga web interface.
+Verify in the relevant server web interface that the same account can open the item, then check storage, folder permissions, and network access. smanga PDFs need a complete download, LANraragi Archive pages need a separate download, and some Kavita features depend on server version and permissions.
 
-Then check device storage and the network connection before reopening the book.
+## Reading progress conflicts
+
+Another device or the server may have changed the reading state, so Koharia can ask you to choose a local or server position. When page order changes, visual page numbers are not a stable server position; confirm the content version before choosing.
 
 ## Files are missing from a local library
 
-Confirm that the folder still exists and Koharia still has the access granted by Android, then pull to refresh in the local library.
-Check that the format is supported and note the organization mode: a series library treats only direct child folders of the root as items, while a single-file library recursively displays supported files and image folders.
+Confirm that the folder still exists and Koharia still has Android access, then pull to refresh. Check the format and organization mode: a series library treats only direct child folders as series, while a single-file library recursively displays supported files and image folders.
 
-If some folders cannot be read, Koharia retains the existing index; grant access again and refresh.
+If a folder moved or permission was revoked, choose the same folder or its new location in local-library settings to restore its index and custom covers.
 
-## A local file cannot be imported
+## Metadata or import fails
 
-Importing requires at least one configured local-library connection and a writable destination whose content type matches the selected files.
-Direct open supports one file at a time; use the import flow for multiple files.
+Importing and writing sidecars require a writable folder. If external metadata changed, resolve the conflict by keeping the local version or accepting the external version, then refresh. Direct open supports one file; use import for multiple files.
 
 ## Still need help
 

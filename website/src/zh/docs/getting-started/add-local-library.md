@@ -42,18 +42,20 @@ description: 关联已有目录或创建由 Koharia 管理的本地漫画与书�
 
 ## 第 4 步：选择元数据保存位置
 
-元数据保存方式决定你在 Koharia 中编辑的作品信息写到哪里：
+元数据保存方式决定你在 Koharia 中编辑的作品和系列信息写到哪里：
 
 - **应用数据库**：默认且最安全，不向书库目录写入文件。
 - **原目录旁 sidecar**：编辑时在作品旁写入 `ComicInfo.xml` 或 `metadata.opf`。
-- **统一元数据目录**：在本地库的 `.koharia/metadata` 目录中保存 JSON sidecar。
+- **统一元数据目录**：在本地库的 `.koharia/metadata` 目录中保存按作品标识命名的元数据文件。
 
 此选项在配置完成后不能修改，请确认后再点“完成”。
+
+如果外部 `ComicInfo.xml`、`metadata.opf` 或统一元数据文件在 Koharia 之外发生变化，应用会提示元数据冲突。你可以保留本地版本，或采用外部版本；覆盖外部文件前应先确认是否需要保留原副本。
 
 ## 扫描与导入
 
 配置完成后，Koharia 会索引目录并在书架显示作品。
-新增、移动或修改文件后，可在本地库中下拉刷新；如果 Android 撤销了目录权限，需要重新授权。
+新增、移动或修改文件后，可在本地库中下拉刷新；如果 Android 撤销了目录权限，需要重新授权。目录移动后，可在设置中重新选择原目录以恢复已有索引和自定义封面。
 
 你也可以从 Android 的“打开方式”或“分享”入口将受支持文件交给 Koharia：单个文件可使用临时副本直接阅读，也可导入到具备写入权限的本地目录。
 
@@ -63,8 +65,9 @@ description: 关联已有目录或创建由 Koharia 管理的本地漫画与书�
 | --- | --- |
 | 漫画压缩包 | `CBZ`、`ZIP`、`CBR`、`RAR`、`7Z`、`CB7`、`TAR`、`CBT` |
 | 图片与图片目录 | `JPG`、`JPEG`、`PNG`、`GIF`、`WEBP`、`AVIF`、`HEIF`、`HEIC`、`JXL` |
-| 电子书与文档 | `EPUB`、`PDF`、`TXT`、`MOBI`、`PRC`、`AZW`、`AZW3`、`DJVU`、`DJV` |
+| 电子书与文档 | `EPUB`、`PDF`、`TXT`、`MD`、`MARKDOWN`、`MOBI`、`PRC`、`AZW`、`AZW3`、`DJVU`、`DJV` |
 
+Markdown 支持标题、列表、引用、代码块和文档大纲，不渲染内嵌图片，表格会降级为文本，单文件上限为 16 MiB。
 MOBI、PRC、AZW 和 AZW3 为实验性文本阅读支持，不支持 DRM、复杂布局和内嵌图片。
 DjVu 阅读依赖设备 Android WebView 的 WebAssembly 能力。
 
@@ -73,3 +76,4 @@ DjVu 阅读依赖设备 Android WebView 的 WebAssembly 能力。
 - [设置书架](/zh/docs/settings/library)
 - [漫画阅读器](/zh/docs/settings/manga-reader)
 - [书籍阅读器](/zh/docs/settings/book-reader)
+- [离线与同步](/zh/docs/guides/offline-and-sync)

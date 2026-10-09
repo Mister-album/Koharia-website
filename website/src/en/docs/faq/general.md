@@ -1,58 +1,49 @@
 ---
 title: FAQ
-description: Common questions about Koharia, Komga, local libraries, formats, and reading progress.
+description: Common questions about Koharia, servers, local libraries, formats, sync, and privacy.
 ---
 
 # FAQ
 
 ## What is Koharia?
 
-Koharia is a third-party Android comics and books reader for Komga and local media libraries.
-
-It can browse content available to the current Komga account or scan device folders you authorize, with suitable reading experiences for comics, PDF, and reflowable books.
+Koharia is a third-party Android comics and books reader for Komga, Kavita, LANraragi, smanga, and local media libraries.
 
 ## Does Koharia provide content?
 
-No.
+No. Koharia only displays content that you are allowed to access through servers you configure or local folders you explicitly authorize.
 
-Koharia only displays content you are allowed to access through your own Komga server or local content that you explicitly authorize the app to scan.
+## Do I need to deploy a server?
 
-## Does a local library require Komga?
+No. Choose **Use local folder** to create a local-library connection. Server connections and local libraries can coexist.
 
-No.
+## What versions and credentials do providers need?
 
-Choose **Use local folder** during first-time setup to create a local-library connection.
-Komga servers and local libraries are independent content sources that can coexist.
+Kavita targets 0.8.0 and later and uses an Auth Key/API key. smanga targets the 4.3 API, requires OPDS, and uses a username and password. LANraragi targets 0.9.70 and later and uses a server address and optional API key. Komga supports an API key or username and password.
 
 ## Does linking a folder move or delete files?
 
-No.
+No. Adding an existing folder grants access and builds an index; removing it does not delete the original files. Importing media, creating library directories, or writing sidecar metadata requires a writable location.
 
-**Add existing directory** only grants Koharia access and builds an index; removing that folder from a local library also leaves the original files intact.
-Importing media, creating library directories, or writing sidecar metadata does require a writable location.
+## Which formats are supported?
 
-## Which local formats are supported?
+Koharia supports images, comic archives, PDF, EPUB, TXT, Markdown, MOBI/PRC/AZW/AZW3, and DjVu. Markdown supports headings, lists, blockquotes, code blocks, and an outline, but not embedded images; tables degrade to text and a file is limited to 16 MiB. MOBI-family support is experimental, and DjVu depends on Android WebView WebAssembly.
 
-Koharia supports common images and image folders, CBZ / ZIP / CBR / RAR / 7Z / TAR and other comic archives, plus EPUB, PDF, TXT, MOBI / PRC / AZW / AZW3, and DjVu.
-Mobipocket and Kindle text support is experimental without DRM, complex layouts, or embedded images; DjVu depends on the WebAssembly capability of the device's WebView.
+## Why can I see metadata but not read offline?
 
-## Why is a library missing?
-
-First, confirm that the library exists in Komga and that the current account has permission to access it.
-After connecting, refresh the libraries; if it is still missing, check the server connection and account permissions.
+Shelf metadata cache, reading cache, and manual downloads are separate states. Download the complete chapter or file for offline reading; see [Offline and sync](/en/docs/guides/offline-and-sync).
 
 ## How does reading progress sync?
 
-For supported content, Koharia syncs reading progress to Komga while the device can connect to the server.
-Sync does not mean offline content is automatically uploaded or downloaded; network and server availability still affect the result.
-Reading positions, history, and bookmarks for local libraries remain on the device and are not uploaded to Komga.
+Each server synchronizes only the progress, history, bookmarks, or annotations it supports. Local-library positions and local bookmarks stay on the device. Some providers queue offline changes and ask you to choose the local or server version when a conflict occurs.
+
+## Does TTS upload chapter text?
+
+Yes. When Edge or MiMo reads aloud, the current chapter text is sent to the selected TTS vendor for synthesis. API keys are encrypted on the device; do not use a network read-aloud engine if you do not want text to leave the device.
 
 ## What should I do when a download fails?
 
-For a Komga download, check free storage, file permissions, network access, and server availability.
-Also confirm in Komga's web interface that the same account can open the content.
-
-For more steps, see [Troubleshooting](/en/docs/guides/troubleshooting/).
+Check free storage, folder permissions, network access, and server-account permissions. Confirm in the relevant server web interface that the account can open the item; providers differ in download and PDF/Archive behavior.
 
 ## Which Android versions are supported?
 

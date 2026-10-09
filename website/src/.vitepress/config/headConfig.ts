@@ -3,8 +3,8 @@ import type { HeadConfig } from 'vitepress'
 export function createHeadConfig(locale: 'zh' | 'en'): HeadConfig[] {
   const isChinese = locale === 'zh'
   const description = isChinese
-    ? '面向 Komga 与本地媒体库的 Android 漫画和书籍阅读器。'
-    : 'An Android comics and books reader for Komga and local media libraries.'
+    ? '面向个人媒体服务器和本地媒体库的 Android 漫画与书籍阅读器。'
+    : 'An Android comics and books reader for personal media servers and local libraries.'
 
   return [
     ['meta', { name: 'theme-color', content: '#0058A0' }],

@@ -1,6 +1,6 @@
 ---
 title: Privacy policy
-description: How Koharia handles local libraries, device data, Komga connections, and external-service links.
+description: How Koharia handles local libraries, device data, server connections, read-aloud, and external-service links.
 ---
 
 <!-- The general policy structure on this page is adapted from the Mihon website under MPL-2.0. -->
@@ -8,7 +8,7 @@ description: How Koharia handles local libraries, device data, Komga connections
 # Privacy policy
 
 This policy describes the basic privacy practices for the Koharia Android app and official website.
-Koharia is an open-source reader that connects to Komga servers you configure and reads folders you explicitly authorize; it does not provide media content or a separate content-account service.
+Koharia is an open-source reader that connects to Komga, Kavita, LANraragi, or smanga servers you configure and reads folders you explicitly authorize; it does not provide media content or a separate content-account service.
 
 ## Local data
 
@@ -20,20 +20,21 @@ To provide reading, sync, and offline features, the app may store the following 
 - Downloaded content, cache, and your chosen storage location.
 - Local-library folder grants, the on-device local index, and metadata you edit in the app.
 
-The exact data depends on the features you enable, the Komga servers you connect, and the local libraries you add.
+The exact data depends on the features you enable, the servers you connect, and the local libraries you add. TTS API keys are encrypted with the Android system Keystore.
 
 ## Network connections
 
 When you use Koharia, network requests are sent to:
 
-- Komga servers that you add, for authentication, browsing libraries, reading content, and syncing reading state.
+- Komga, Kavita, LANraragi, or smanga servers that you add, for authentication, browsing libraries, reading content, downloads, and reading-state sync.
 - GitHub, for checking app updates, opening the Releases page, or downloading official installation packages.
+- A TTS vendor you choose. When Edge or MiMo read aloud, the current chapter text is sent to that vendor to synthesize speech.
 
 Koharia does not provide, host, or index media content for you.
-Your access permissions, server logs, and data practices in Komga are determined by that server's operator.
+Your access permissions, server logs, and data practices are determined by each server operator. The TTS vendor's handling of chapter text is governed by its own terms and privacy policy.
 
 Local-library scanning and indexing occur on the device.
-Linking a local folder does not itself send its media to Komga unless you deliberately use another feature that requires a network service.
+Linking a local folder does not itself send its media to a server unless you deliberately use another network feature, such as remote reading or TTS.
 
 ## External links
 
@@ -46,7 +47,7 @@ You can remove relevant configuration and index data by deleting a server or loc
 Deleting a local-library connection or removing one of its folders does not delete the original files; clearing app data may remove metadata and reading state kept only in the app database.
 Before doing so, check whether you need to retain reading records, downloads, or server connection settings.
 
-Protect your Komga account, password, and API keys, and do not expose them in public issues, screenshots, or logs.
+Protect your server accounts, passwords, and API keys, and do not expose them in public issues, screenshots, or logs. Before using read-aloud, confirm that you accept sending chapter text to the selected TTS vendor.
 
 ## Policy updates
 

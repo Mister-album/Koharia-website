@@ -42,18 +42,20 @@ Removing a folder from the local library clears only Koharia's index and does no
 
 ## Step 4: Choose metadata storage
 
-Metadata storage controls where edits made in Koharia are written:
+Metadata storage controls where edits to items and series made in Koharia are written:
 
 - **App database:** The safest default and does not write files to library folders.
 - **Adjacent sidecar:** Writes `ComicInfo.xml` or `metadata.opf` beside an item when you edit its metadata.
-- **Unified metadata directory:** Stores JSON sidecars under the local library's `.koharia/metadata` folder.
+- **Unified metadata directory:** Stores per-item metadata files under the local library's `.koharia/metadata` folder.
 
 This choice cannot be changed after setup, so review it before selecting **Finish**.
+
+If an external `ComicInfo.xml`, `metadata.opf`, or unified metadata file changes outside Koharia, the app reports a metadata conflict. Choose whether to keep the local version or accept the external version; confirm that you need the original copy before overwriting an external file.
 
 ## Scanning and importing
 
 After setup, Koharia indexes the folders and displays their items on the shelf.
-Pull to refresh after adding, moving, or changing files; if Android revokes folder access, grant it again.
+Pull to refresh after adding, moving, or changing files; if Android revokes folder access, grant it again. When a folder moves, choose its replacement in settings to restore its existing index and custom covers.
 
 You can also send a supported file to Koharia from Android's open-with or share interface.
 A single file can be read from a temporary copy, or imported into a writable folder in a configured local library.
@@ -64,8 +66,9 @@ A single file can be read from a temporary copy, or imported into a writable fol
 | --- | --- |
 | Comic archives | `CBZ`, `ZIP`, `CBR`, `RAR`, `7Z`, `CB7`, `TAR`, `CBT` |
 | Images and image folders | `JPG`, `JPEG`, `PNG`, `GIF`, `WEBP`, `AVIF`, `HEIF`, `HEIC`, `JXL` |
-| E-books and documents | `EPUB`, `PDF`, `TXT`, `MOBI`, `PRC`, `AZW`, `AZW3`, `DJVU`, `DJV` |
+| E-books and documents | `EPUB`, `PDF`, `TXT`, `MD`, `MARKDOWN`, `MOBI`, `PRC`, `AZW`, `AZW3`, `DJVU`, `DJV` |
 
+Markdown supports headings, lists, blockquotes, code blocks, and an outline; embedded images are not rendered, tables degrade to text, and a file is limited to 16 MiB.
 MOBI, PRC, AZW, and AZW3 have experimental text-reading support without DRM, complex layouts, or embedded images.
 DjVu reading depends on the WebAssembly capability of Android WebView on the device.
 
@@ -74,3 +77,4 @@ DjVu reading depends on the WebAssembly capability of Android WebView on the dev
 - [Set up the library](/en/docs/settings/library)
 - [Manga reader](/en/docs/settings/manga-reader)
 - [Book reader](/en/docs/settings/book-reader)
+- [Offline and sync guidance](/en/docs/guides/offline-and-sync)
